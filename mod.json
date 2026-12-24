@@ -1,0 +1,199 @@
+{
+	"geode": "6.0.0",
+	"gd": {
+		"win": "2.2091",
+		"mac": "2.2091",
+		"ios": "2.2091",
+		"android": "2.2091"
+	},
+	"id": "raydeeux.tolerableeditorcommands",
+	"name": "TolerableEditorCommands",
+	"version": "v1.0.0",
+	"developer": "RayDeeUx",
+	"description": "A sane(r) approach for using (and adding) Editor Commands. API included.",
+	"repository": "https://codeberg.org/RayDeeUx/TolerableEditorCommands",
+	"early-load": true,
+	"tags": [ "developer", "editor", "utility", "enhancement" ],
+	"settings": {
+		"master-switch-header": {
+			"name": "TolerableEditorCommands Master Switch",
+			"type": "title"
+		},
+		"enabled": {
+			"name": "Enabled",
+			"description": "Toggles the mod.",
+			"type": "bool",
+			"default": true
+		},
+		"button-management-header": {
+			"name": "Editor Commands Button Management",
+			"type": "title"
+		},
+		"alsoAddAsEditorTab": {
+			"name": "Also Add Commands Into Custom Editor Tab",
+			"type": "bool",
+			"default": true,
+			"enable-if": "enabled"
+		},
+		"sprite-icons-management-header": {
+			"name": "Editor Commands Sprite Icons Management",
+			"type": "title"
+		},
+		"includeIconsForCommandsThatHaveThem": {
+			"name": "Include Icons for Commands that have them...",
+			"type": "bool",
+			"default": true,
+			"enable-if": "enabled"
+		},
+		"includeIconsForCommandsInsideEditorCommandPopup": {
+			"name": "...inside the Editor Commands Popup",
+			"type": "bool",
+			"default": true,
+			"enable-if": "enabled && includeIconsForCommandsThatHaveThem"
+		},
+		"includeIconsForCommandsInsideTheCustomEditorTab": {
+			"name": "...inside the Custom Editor Tab",
+			"type": "bool",
+			"default": true,
+			"enable-if": "enabled && alsoAddAsEditorTab && includeIconsForCommandsThatHaveThem"
+		},
+		"butDontAddThemToVanillaCommandsInsideEditorCommandsPopup": {
+			"name": "...but for Editor Commands Popup, Don't Add Icons For Editor Commands From Vanilla",
+			"type": "bool",
+			"default": false,
+			"enable-if": "enabled && alsoAddAsEditorTab && includeIconsForCommandsThatHaveThem && includeIconsForCommandsInsideEditorCommandPopup"
+		},
+		"butDontAddThemToVanillaCommandsInsideTheCustomEditorTab": {
+			"name": "...but for the Custom Editor Tab, Don't Add Icons For Editor Commands From Vanilla",
+			"type": "bool",
+			"default": false,
+			"enable-if": "enabled && alsoAddAsEditorTab && includeIconsForCommandsThatHaveThem && includeIconsForCommandsInsideTheCustomEditorTab"
+		},
+		"visual-settings-header": {
+			"name": "EditorCommandsPopup Visual Options",
+			"type": "title"
+		},
+		"iconAndTextAlignment": {
+			"name": "Icon/Text Alignment in Editor Command Popup",
+			"type": "string",
+			"default": "Center",
+			"one-of": [
+				"Center",
+				"Left",
+				"Right"
+			],
+			"enable-if": "enabled && !hideEditorCommandToggleButton"
+		},
+		"thisDoofusFoundANewHobbyAndItsCalledPushingPeoplesButtonsAndTestingTheirPatienceAndItsKindaSadHeDoesThisDespiteCallingHimselfAltruistic": {
+			"name": "Magic Value that Influences Maximum Size of Labels in Editor Command Popup",
+			"type": "float",
+			"description": "Contrary to popular belief, the higher this value, the smaller the label.",
+			"default": 1.25,
+			"min": 1.0,
+			"max": 2.0,
+			"control": {
+				"input": false,
+				"slider": true,
+				"arrows": false,
+				"big-arrows": false,
+				"arrow-step": 0,
+				"big-arrow-step": 0,
+				"slider-step": 0.05
+			},
+			"enable-if": "enabled && !hideEditorCommandToggleButton"
+		},
+		"marquee-management-header": {
+			"name": "Marquee Management",
+			"description": "Marquees are ALWAYS auto-enabled for EditorCommandsPopup buttons with names longer than 50 characters. For the Custom Editor Tab, the length threshold is instead 25 characters, and marquees can be disabled (but why would you do that? It just makes things harder for you to read).",
+			"type": "title"
+		},
+		"thisOtherDoofusFoundANewHobbyAndItsCalledVibecodingAndLARPingAsChickenLittleBecauseHeCouldntSettleEBeefWithAnotherModMenuDeveloperLikeAProperAdult": {
+			"name": "Overflowing Button Text Marquee Scroll Speed Multiplier",
+			"type": "float",
+			"description": "To accommodate mod developers who might want to name their buttons with long names (names longer than 50 characters in the EditorCommandsPopup, or 25 characters in the custom editor tab).",
+			"default": 1.0,
+			"min": 0.1,
+			"max": 4.0,
+			"control": {
+				"input": false,
+				"slider": true,
+				"arrows": true,
+				"big-arrows": true,
+				"arrow-step": 1,
+				"big-arrow-step": 2,
+				"slider-step": 0.1
+			},
+			"enable-if": "enabled"
+		},
+		"scrollMarqueeForEditorCommandsWithOverflowingTextInEditorTab": {
+			"name": "In the Custom Editor Tab, Use Marquee for Names Longer than 25 Characters",
+			"description": "To accommodate mod developers who name their buttons using more than 25 characters.\n\nNote that marquees are ALWAYS auto-enabled for EditorCommandsPopup buttons with names longer than 50 characters.",
+			"type": "bool",
+			"default": true,
+			"enable-if": "enabled && alsoAddAsEditorTab"
+		},
+		"scrollUpwardsInsteadOfDownwards": {
+			"name": "Custom Editor Tab Long Name Marquee Scroll Upward Instead",
+			"description": "To accommodate mod developers who name their buttons using more than 25 characters.\n\nNote that marquees are ALWAYS auto-enabled for EditorCommandsPopup buttons with names longer than 50 characters.",
+			"type": "bool",
+			"default": true,
+			"enable-if": "enabled && alsoAddAsEditorTab && scrollMarqueeForEditorCommandsWithOverflowingTextInEditorTab"
+		},
+		"scrollRightInsteadOfLeft": {
+			"name": "Editor Commands Popup Long Name Marquee Scroll to the Right Instead",
+			"description": "To accommodate mod developers who name their buttons using more than 50 characters.\n\nNote that marquees are ALWAYS auto-enabled for EditorCommandsPopup buttons with names longer than 50 characters.",
+			"type": "bool",
+			"default": false,
+			"enable-if": "enabled && !hideEditorCommandToggleButton"
+		},
+		"misc-header": {
+			"name": "Miscellaneous Settings",
+			"description": "Other settings for TolerableEditorCommands that needed a category.",
+			"type": "title"
+		},
+		"addSizeResetButton": {
+			"name": "Button to Reset EditorCommandsPopup Size",
+			"description": "In case things get too big.",
+			"type": "bool",
+			"default": true,
+			"enable-if": "enabled && !hideEditorCommandToggleButton"
+		},
+		"iconForTabLogo": {
+			"name": "Use Icon for Editor Tab Logo",
+			"type": "bool",
+			"default": false,
+			"enable-if": "enabled && alsoAddAsEditorTab"
+		},
+		"hideEditorCommandToggleButton": {
+			"name": "Hide Editor Command Toggle Button",
+			"type": "bool",
+			"default": false,
+			"enable-if": "enabled && alsoAddAsEditorTab"
+		}
+	},
+	"dependencies": {
+		"alphalaneous.editortab_api": "3.0.3",
+		"geode.node-ids": "1.21.0"
+	},
+	"incompatibilities": {
+		"legowiifun.better_spawn_loop": "<=1.1.0"
+	},
+	"api": {
+		"include": [
+			"include/*.hpp"
+		]
+	},
+	"resources": {
+		"sprites": [
+			"resources/*.png"
+		]
+	},
+	"issues": {
+		"url": "https://discord.com/channels/911701438269386882/1205523212444639292",
+		"info": "Ping me <cl>(@erymanthus)</c> in the Geode SDK Discord server's <cl>#help</c> channel if you need help. <cr>DMs are NOT accepted.</c>"
+	},
+	"links": {
+		"community": "https://discord.gg/WqZBYdBWZW",
+		"homepage": "https://discord.com/channels/822510988409831486/1206371881222144020"
+	}
+}
